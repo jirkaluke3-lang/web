@@ -194,10 +194,10 @@ body{background:var(--white);color:#4A4A4A;-webkit-font-smoothing:antialiased;
 
 /* KURZOR-KŘÍŽ (viz CURSOR_JS v build.py). Šipka myši se skryje jen když skript
    kříž opravdu vytvořil (třída .kurzor-bod) - bez JS zůstane běžná šipka.
-   60 px = délka ramen, 1.5 px = tloušťka linky; barva přes currentColor. */
+   90 px = délka ramen (1,5× pihlmann.dk), 2.4 px = tloušťka linky (jako pihlmann.dk); barva přes currentColor. */
 html.kurzor-bod, html.kurzor-bod *{cursor:none !important}
-#kurzor{position:fixed;left:0;top:0;width:60px;height:60px;color:#4A4A4A;
-  background:linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat,
-             linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat;
+#kurzor{position:fixed;left:0;top:0;width:90px;height:90px;color:#4A4A4A;
+  background:linear-gradient(currentColor,currentColor) center/2.4px 100% no-repeat,
+             linear-gradient(currentColor,currentColor) center/100% 2.4px no-repeat;
   pointer-events:none;z-index:2147483647;opacity:0;
   transition:color .15s ease, opacity .2s ease;will-change:transform}
