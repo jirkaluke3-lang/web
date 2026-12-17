@@ -600,12 +600,14 @@ def page_kontakt(cfg):
     # Samostatné řádky E-mail / Telefon / IČ / Instagram se nevypisují - vše potřebné
     # je přímo v textu adresy. Nadpis "Kontakt" zůstává kvůli vyhledávačům (h1),
     # ale je neviditelný (viz .kontakt-h ve styl.css).
+    # Na konci je pevně odkaz na platformu KvalitaMísta (kvalitamista.cz).
     adr = cfg.get("kontakt_adresa","").replace("\n","<br>")
     body = f"""{bar("kontakt",1)}
 <div class="page">
 <div class="stack body-t kontakt">
   <h1 class="kontakt-h">Kontakt</h1>
   <p>{adr}</p>
+  <p class="kontakt-km"><a href="https://kvalitamista.cz" target="_blank" rel="noopener">KvalitaMísta</a> je naše nezávislá platforma pro obce a města, která pomáhá s analýzou místa a přípravou kvalitního zadání pro veřejný prostor a investice.</p>
 </div></div>"""
     return head("Kontakt — IN—FORM—ARCHITEKTI", "Kontakt na ateliér IN—FORM—ARCHITEKTI.",
                 DOMENA+"/kontakt/", 1) + body + FOOT
