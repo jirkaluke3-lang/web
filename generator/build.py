@@ -337,7 +337,7 @@ def page_vstup(cfg, backs):
    Tečka má průměr 16 px (původní velikost bodu-kurzoru). Klikací plocha (celý odkaz) má
    DVOJNÁSOBNOU PLOCHU tečky: průměr 16 px × √2 ≈ 22,6 px. Pro větší
    klikací plochu stačí zvýšit --kb-hit (např. 32px = dvojnásobný průměr). */
-#vstup .kontakt-bod{{--kb-dot:16px;--kb-hit:calc(var(--kb-dot) * 1.4142);
+#vstup .kontakt-bod{{--kb-dot:calc(16*var(--u));--kb-hit:calc(var(--kb-dot) * 1.4142);
   position:absolute;left:50%;top:50%;width:var(--kb-hit);height:var(--kb-hit);
   transform:translate(-50%,-50%);border-radius:50%;z-index:3;
   display:flex;align-items:center;justify-content:center;cursor:pointer}}
@@ -563,9 +563,9 @@ def news_feed_html(items, root):
     for n in items:
         has_img = n["obraz"] and (IMG / n["obraz"]).exists()
         img = ph(n["titulek"], "r43", None, (n["obraz"] if has_img else None), root)
-        tag = f'<p class="tag meta" style="margin-top:14px">{e(n["stitek"])}</p>' if n["stitek"] else ""
+        tag = f'<p class="tag meta" style="margin-top:calc(14*var(--u))">{e(n["stitek"])}</p>' if n["stitek"] else ""
         date = f'<p class="date meta">{e(n["datum"])}</p>' if n["datum"] else ""
-        link = (f'<p style="margin-top:10px"><a class="body-t" href="{root}projekty/{e(n["projekt"])}/">Projekt →</a></p>'
+        link = (f'<p style="margin-top:calc(10*var(--u))"><a class="body-t" href="{root}projekty/{e(n["projekt"])}/">Projekt →</a></p>'
                 if n["projekt"] else "")
         arts.append(f'<article>{img}{tag}<h3 class="display">{e(n["titulek"])}</h3>{date}'
                     f'<p class="body-t">{e(n["text"])}</p>{link}</article>')
